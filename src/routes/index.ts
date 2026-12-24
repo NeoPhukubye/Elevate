@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { register, login, getCurrentUser, updateAccessibility, updateInterests, updateGoals, AuthResult, AuthResult } from "../services/auth";
+import { register, login, getCurrentUser, updateAccessibility, updateInterests, updateGoals, AuthResult } from "../services/auth";
 import { listScenarios, getScenario, startScenario, completeScenario, getUserSessions, getSkillProgress, getSkills, CompleteScenarioResult } from "../services/scenario";
 import { listPortfolio, addPortfolioItem, updatePortfolioVisibility, generateRecommendations, listRecommendations, dismissRecommendation } from "../services/portfolio";
 import authenticate, { AuthenticatedRequest } from "../middleware/auth";
