@@ -6,13 +6,14 @@ import { localListScenarios, localGetScenario, localFeedback, localSkills } from
 
 // Static by default: with no ELEVATE_API_URL set, the client uses the built-in
 // local data below. Set window.ELEVATE_API_URL to point at the real backend.
-const API_BASE = (window.ELEVATE_API_URL || "") + "/api/v1";
+const API_BASE = window.ELEVATE_API_URL ? `${window.ELEVATE_API_URL}/api/v1` : null;
 
 let offline = false;
 export function isOffline() { return offline; }
 
 // Give up on the network after 8s so the page never hangs on a dead backend.
 async function request(path, options = {}) {
+  if (!API_BASE) throw new Error("This feature needs the Elevate backend, which is not configured.");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
